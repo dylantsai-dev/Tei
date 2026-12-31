@@ -4,7 +4,8 @@
 
 **Pure Native macOS Screenshot, Full-Canvas Annotation, 120Hz Smart Recording, Clipboard Pin & 0ms Dock Preview**
 
-[![Release](https://img.shields.io/badge/Release-v1.0.0-007AFF?style=flat-square)](https://github.com/dylantsai-dev/Tei/releases/latest)
+[![CI](https://img.shields.io/github/actions/workflow/status/dylantsai-dev/Tei/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/dylantsai-dev/Tei/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/dylantsai-dev/Tei?style=flat-square&color=007AFF&label=Release)](https://github.com/dylantsai-dev/Tei/releases/latest)
 ![macOS](https://img.shields.io/badge/macOS-14.0%2B%20Liquid%20Glass-111111?style=flat-square&logo=apple&logoColor=white)
 ![Apple Silicon](https://img.shields.io/badge/Apple%20Silicon-arm64-333333?style=flat-square)
 ![Swift](https://img.shields.io/badge/Swift-6.0-F05138?style=flat-square&logo=swift&logoColor=white)
@@ -205,6 +206,7 @@ If **Tei** saves you time and makes your macOS workflow feel smoother, consider 
 
 ---
 
-## License
+## Community & License
 
-See **MIT License** — [LICENSE](LICENSE) for full terms.
+- **Discussions**: [GitHub Discussions](https://github.com/dylantsai-dev/Tei/discussions) · **Changelog**: [CHANGELOG.md](CHANGELOG.md) · **Contributing**: [CONTRIBUTING.md](CONTRIBUTING.md) · **Security**: [SECURITY.md](SECURITY.md)
+- **License**: **MIT License** — see [LICENSE](LICENSE) for full terms.
