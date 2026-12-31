@@ -1,0 +1,2 @@
+"NSScreenCaptureUsageDescription" = "Tei needs Screen Recording permission to capture your screen quickly for copying, pinning, or auto-saving.";
+"NSMicrophoneUsageDescription" = "Tei uses your microphone only when you enable microphone recording during screen capture.";

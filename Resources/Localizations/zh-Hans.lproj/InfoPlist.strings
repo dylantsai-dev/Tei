@@ -1,0 +1,2 @@
+"NSScreenCaptureUsageDescription" = "Tei 需要屏幕录制权限以快速截取当前屏幕内容并进行复制、贴图或自动保存。";
+"NSMicrophoneUsageDescription" = "Tei 仅在你开启麦克风录屏时使用麦克风录制解说音频。";

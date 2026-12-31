@@ -1,0 +1,2 @@
+"NSScreenCaptureUsageDescription" = "Tei が画面をすばやくキャプチャしてコピー、ピン留め、自動保存を行うために、画面収録の権限が必要です。";
+"NSMicrophoneUsageDescription" = "Tei は画面収録中にマイクを有効にした場合のみ、音声録音のためにマイクを使用します。";

@@ -1,0 +1,13 @@
+.build/
+.swiftpm/
+build/
+.DS_Store
+**/.DS_Store
+*.xcodeproj
+*.xcworkspace
+xcuserdata/
+*.log
+.env
+.env.*
+config.json
+config.invalid.*.json
