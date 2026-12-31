@@ -664,7 +664,9 @@ internal final class MaskedSecretFieldEditor: NSTextView {
         let previousSelection = selectedRange()
 
         undoManager?.registerUndo(withTarget: self) { editor in
-            editor.restoreSecretSnapshot(previousSecret, selection: previousSelection)
+            MainActor.assumeIsolated {
+                editor.restoreSecretSnapshot(previousSecret, selection: previousSelection)
+            }
         }
 
         let (displayed, caret) = ownerField.applyEdits(rawRanges: rawRanges, replacements: replacements)
@@ -678,7 +680,9 @@ internal final class MaskedSecretFieldEditor: NSTextView {
         let currentSelection = selectedRange()
 
         undoManager?.registerUndo(withTarget: self) { editor in
-            editor.restoreSecretSnapshot(currentSecret, selection: currentSelection)
+            MainActor.assumeIsolated {
+                editor.restoreSecretSnapshot(currentSecret, selection: currentSelection)
+            }
         }
 
         ownerField.secretValue = snapshot
