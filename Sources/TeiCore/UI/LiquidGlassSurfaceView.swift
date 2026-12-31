@@ -58,11 +58,16 @@ public final class LiquidGlassSurfaceView: NSView {
 
     public override func layout() {
         let radius = resolvedCornerRadius
+        #if compiler(>=6.2)
         if #available(macOS 26.0, *), let glass = backdropView as? NSGlassEffectView {
             if abs(glass.cornerRadius - radius) > 0.01 {
                 glass.cornerRadius = radius
             }
-        } else if let layer = backdropView?.layer, abs(layer.cornerRadius - radius) > 0.01 {
+            super.layout()
+            return
+        }
+        #endif
+        if let layer = backdropView?.layer, abs(layer.cornerRadius - radius) > 0.01 {
             layer.cornerRadius = radius
         }
         super.layout()
@@ -79,27 +84,31 @@ public final class LiquidGlassSurfaceView: NSView {
     }
 
     private func setupBackdrop() {
+        #if compiler(>=6.2)
         if #available(macOS 26.0, *) {
             let glass = NSGlassEffectView()
             glass.cornerRadius = resolvedCornerRadius
             glass.style = (style == .clear) ? .clear : .regular
             glass.tintColor = tintColor
+            #if compiler(>=6.4)
             if #available(macOS 27.0, *) {
                 glass.effectIsInteractive = isInteractive
             }
+            #endif
             attachBackdrop(glass)
-        } else {
-            let fallback = NSVisualEffectView()
-            fallback.material = .hudWindow
-            fallback.blendingMode = .withinWindow
-            fallback.state = .active
-            fallback.wantsLayer = true
-            fallback.layer?.cornerRadius = resolvedCornerRadius
-            fallback.layer?.masksToBounds = true
-            fallback.layer?.borderWidth = 0.75
-            fallback.layer?.borderColor = NSColor.white.withAlphaComponent(0.28).cgColor
-            attachBackdrop(fallback)
+            return
         }
+        #endif
+        let fallback = NSVisualEffectView()
+        fallback.material = .hudWindow
+        fallback.blendingMode = .withinWindow
+        fallback.state = .active
+        fallback.wantsLayer = true
+        fallback.layer?.cornerRadius = resolvedCornerRadius
+        fallback.layer?.masksToBounds = true
+        fallback.layer?.borderWidth = 0.75
+        fallback.layer?.borderColor = NSColor.white.withAlphaComponent(0.28).cgColor
+        attachBackdrop(fallback)
     }
 
     private func attachBackdrop(_ view: NSView) {
@@ -118,9 +127,13 @@ public final class LiquidGlassSurfaceView: NSView {
         oldView?.removeFromSuperview()
         guard let newView else { return }
 
+        #if compiler(>=6.2)
         if #available(macOS 26.0, *), let glass = backdropView as? NSGlassEffectView {
             glass.contentView = newView
-        } else if let fallback = backdropView {
+            return
+        }
+        #endif
+        if let fallback = backdropView {
             newView.translatesAutoresizingMaskIntoConstraints = false
             fallback.addSubview(newView)
             NSLayoutConstraint.activate([

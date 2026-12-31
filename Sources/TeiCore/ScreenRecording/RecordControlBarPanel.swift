@@ -870,14 +870,16 @@ private final class RecordControlBarView: NSView {
         groupStack.addArrangedSubview(liveActionsCapsule)
         groupStack.addArrangedSubview(closeCapsule)
 
+        #if compiler(>=6.2)
         if #available(macOS 26.0, *) {
             let container = NSGlassEffectContainerView()
             container.spacing = 0
             container.contentView = groupStack
             attachRoot(container)
-        } else {
-            attachRoot(groupStack)
+            return
         }
+        #endif
+        attachRoot(groupStack)
     }
 
     private func makeDivider() -> NSView {

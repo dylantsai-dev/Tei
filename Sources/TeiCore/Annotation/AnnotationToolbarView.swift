@@ -442,6 +442,7 @@ public final class AnnotationToolbarView: NSView {
         groupStack.addArrangedSubview(strokeWidthDial)
         groupStack.addArrangedSubview(historyCapsule)
 
+        #if compiler(>=6.2)
         if #available(macOS 26.0, *) {
             let container = NSGlassEffectContainerView()
             container.spacing = 0
@@ -450,6 +451,9 @@ public final class AnnotationToolbarView: NSView {
         } else {
             attachRoot(groupStack)
         }
+        #else
+        attachRoot(groupStack)
+        #endif
 
         springDriver = SpringFrameDriver(hostView: self)
         springDriver?.stiffness = 410
