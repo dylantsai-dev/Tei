@@ -10,6 +10,7 @@
 ![Swift](https://img.shields.io/badge/Swift-6.0-F05138?style=flat-square&logo=swift&logoColor=white)
 ![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-34C759?style=flat-square)
 ![Languages](https://img.shields.io/badge/Languages-12-5856D6?style=flat-square)
+[![License: MIT](https://img.shields.io/badge/License-MIT-34C759?style=flat-square)](LICENSE)
 
 **English** · [简体中文](docs/i18n/README.zh-Hans.md) · [繁體中文](docs/i18n/README.zh-Hant.md) · [日本語](docs/i18n/README.ja.md) · [한국어](docs/i18n/README.ko.md) · [Español](docs/i18n/README.es.md) · [Deutsch](docs/i18n/README.de.md) · [Français](docs/i18n/README.fr.md) · [Português (Brasil)](docs/i18n/README.pt-BR.md) · [Italiano](docs/i18n/README.it.md) · [Русский](docs/i18n/README.ru.md) · [Bahasa Indonesia](docs/i18n/README.id.md)
 
@@ -206,4 +207,4 @@ If **Tei** saves you time and makes your macOS workflow feel smoother, consider 
 
 ## License
 
-See [LICENSE](LICENSE) for full terms.
+See **MIT License** — [LICENSE](LICENSE) for full terms.

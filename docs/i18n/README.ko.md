@@ -10,6 +10,7 @@
 ![Swift](https://img.shields.io/badge/Swift-6.0-F05138?style=flat-square&logo=swift&logoColor=white)
 ![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-34C759?style=flat-square)
 ![Languages](https://img.shields.io/badge/Languages-12-5856D6?style=flat-square)
+[![License: MIT](https://img.shields.io/badge/License-MIT-34C759?style=flat-square)](../../LICENSE)
 
 [English](../../README.md) · [简体中文](./README.zh-Hans.md) · [繁體中文](./README.zh-Hant.md) · [日本語](./README.ja.md) · **한국어** · [Español](./README.es.md) · [Deutsch](./README.de.md) · [Français](./README.fr.md) · [Português (Brasil)](./README.pt-BR.md) · [Italiano](./README.it.md) · [Русский](./README.ru.md) · [Bahasa Indonesia](./README.id.md)
 
@@ -111,4 +112,4 @@ make bundle-release # 릴리스 번들 생성
 
 ## 라이선스
 
-전체 약관은 [LICENSE](../../LICENSE)를 참고하세요.
+전체 약관은 **MIT License** — [LICENSE](../../LICENSE)를 참고하세요.
