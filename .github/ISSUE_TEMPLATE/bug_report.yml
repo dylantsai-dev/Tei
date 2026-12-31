@@ -1,0 +1,79 @@
+name: Bug Report
+description: Report a crash, visual glitch, or unexpected behavior in Tei
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve **Tei**! Please provide concise environment details so we can reproduce the issue quickly.
+
+  - type: dropdown
+    id: macos_version
+    attributes:
+      label: macOS Version
+      options:
+        - macOS 26 / 27 (Liquid Glass)
+        - macOS 15 (Sequoia)
+        - macOS 14 (Sonoma)
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: tei_version
+    attributes:
+      label: Tei Version / Commit
+      placeholder: "e.g., v1.0.0 or commit hash"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: module
+    attributes:
+      label: Affected Feature
+      options:
+        - Screenshot & Smart Snapping (F1)
+        - Full-Canvas Annotation
+        - Scrolling Capture (S)
+        - 120Hz Screen Recording (F2)
+        - Sequential Clipboard Pinning (F3)
+        - Dock Hover Window Preview
+        - OCR / Localization / Menu Bar
+        - Build / Packaging
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Press ...
+        2. Move cursor to ...
+        3. Observe ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_actual
+    attributes:
+      label: Expected vs Actual Behavior
+      placeholder: Describe what you expected to happen and what actually happened.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: permissions
+    attributes:
+      label: Granted macOS Permissions
+      options:
+        - label: Screen Recording
+        - label: Accessibility
+        - label: Microphone
+
+  - type: textarea
+    id: media
+    attributes:
+      label: Screenshots / Screen Recording / Logs (Optional)
+      placeholder: Drag screenshots, short clips, or crash logs here.

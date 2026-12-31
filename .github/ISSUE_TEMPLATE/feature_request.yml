@@ -1,0 +1,41 @@
+name: Feature Request
+description: Suggest a new capability or UX improvement for Tei
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Tei** aims to stay lightweight, pure native Swift 6, and zero third-party dependencies. Tell us how your idea makes everyday macOS workflows smoother!
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Feature Area
+      options:
+        - Screenshot & Snapping (F1)
+        - Annotation Tools
+        - Scrolling Capture (S)
+        - Screen Recording (F2)
+        - Floating Pins & Clipboard (F3)
+        - Dock Hover Window Preview
+        - OCR / Localization
+        - General / Settings
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Workflow Pain Point
+      placeholder: What task feels slow or clunky today?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      placeholder: Describe the ideal interaction, shortcut, or visual behavior.
+    validations:
+      required: true

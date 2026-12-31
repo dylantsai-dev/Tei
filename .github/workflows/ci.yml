@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build-and-test:
+    name: Build & Test (macOS Apple Silicon)
+    runs-on: macos-15
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show toolchain versions
+        run: |
+          sw_vers
+          xcodebuild -version || true
+          swift --version
+
+      - name: Build Tei (Debug)
+        run: swift build
+
+      - name: Run unit test suite
+        run: make test
+
+      - name: Lint shell scripts
+        run: |
+          if command -v shellcheck >/dev/null 2>&1; then
+            shellcheck scripts/*.sh
+          else
+            echo "shellcheck not preinstalled; skipping"
+          fi
+
+      - name: Verify README image assets
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          repo = Path(".")
+          files = [repo / "README.md"] + sorted((repo / "docs/i18n").glob("README.*.md"))
+          assert len(files) == 12, f"Expected 12 READMEs, found {len(files)}"
+          total = 0
+          for f in files:
+              text = f.read_text(encoding="utf-8")
+              for src in re.findall(r'<img[^>]+src="([^"]+)"', text):
+                  if src.startswith("http"):
+                      continue
+                  target = (f.parent / src).resolve()
+                  assert target.is_file(), f"{f}: broken image reference '{src}'"
+                  total += 1
+          print(f"Verified {total} local image links across {len(files)} READMEs.")
+          PY
